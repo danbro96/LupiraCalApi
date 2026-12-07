@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Flow the `///` summaries into the OpenAPI document (host AND Core — the DTOs live in Core). -->
@@ -17,20 +17,20 @@
     <!-- The bounded context + data: Domain (event-sourced aggregates + events + projections),
          Application (services + OpResult), Dtos, Mappers, Serialization (canonical ICS), Auth/AccessResolver.
          Marten is the event store + document store on Postgres. No ASP.NET dependency — that lives in the host. -->
-    <PackageReference Include="Lupira.Contracts.Dav" Version="1.0.0" />
-    <PackageReference Include="Lupira.Contracts.Fires" Version="0.2.0" />
-    <PackageReference Include="Lupira.Contracts.PlaceRefs" Version="0.1.0" />
-    <PackageReference Include="Lupira.Identity.Marten" Version="0.1.0" />
-    <PackageReference Include="Lupira.Marten.Idempotency" Version="0.1.0" />
-    <PackageReference Include="Lupira.Postgres.Health" Version="0.1.0" />
-    <PackageReference Include="Lupira.Primitives" Version="1.0.0" />
-    <PackageReference Include="Lupira.Results" Version="1.2.0" />
-    <PackageReference Include="Lupira.Sync" Version="0.2.0" />
-    <PackageReference Include="Lupira.Sync.Marten" Version="0.1.0" />
-    <PackageReference Include="Marten" Version="9.40.0" />
-    <PackageReference Include="Ical.Net" Version="5.2.3" />
-    <PackageReference Include="NodaTime" Version="3.3.4" />
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageReference Include="Lupira.Contracts.Dav" Version="2.0.0" />
+    <PackageReference Include="Lupira.Contracts.Fires" Version="0.3.0" />
+    <PackageReference Include="Lupira.Contracts.PlaceRefs" Version="0.2.0" />
+    <PackageReference Include="Lupira.Identity.Marten" Version="0.2.0" />
+    <PackageReference Include="Lupira.Marten.Idempotency" Version="0.2.0" />
+    <PackageReference Include="Lupira.Postgres.Health" Version="0.2.0" />
+    <PackageReference Include="Lupira.Primitives" Version="2.0.0" />
+    <PackageReference Include="Lupira.Results" Version="2.0.0" />
+    <PackageReference Include="Lupira.Sync" Version="0.3.0" />
+    <PackageReference Include="Lupira.Sync.Marten" Version="0.2.0" />
+    <PackageReference Include="Marten" Version="9.64.0" />
+    <PackageReference Include="Ical.Net" Version="5.2.4" />
+    <PackageReference Include="NodaTime" Version="3.3.7" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
   </ItemGroup>
 
 </Project>

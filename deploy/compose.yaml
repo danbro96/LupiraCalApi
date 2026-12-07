@@ -1,5 +1,5 @@
 # Reference Compose stack for LupiraCalApi.
-# Three .NET 10 services over one Postgres, no filesystem state:
+# Three .NET 11 services over one Postgres, no filesystem state:
 #   lupira-cal-api          — REST at root + MCP (/mcp) and the LAN-only /dav-backend seam (consumed by the
 #                             LupiraDavApi gateway). No background work.
 #   lupira-cal-materializer — Solo Marten async daemon: materializes cal.scheduled_fire + nightly horizon

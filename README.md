@@ -28,7 +28,7 @@ Interactive API docs: **`/scalar/v1`** (Scalar UI) over the OpenAPI document at 
 
 | | |
 |---|---|
-| Runtime | .NET 10 (`net10.0`), ASP.NET Core Minimal APIs |
+| Runtime | .NET 11 (`net11.0`), ASP.NET Core Minimal APIs |
 | Store | **Marten 9.10.0** — event sourcing + document store (+ async daemon) on PostgreSQL |
 | Time | **NodaTime 3.3.4** — zoned occurrence expansion (wall-clock time in the item's zone) |
 | iCalendar | **Ical.Net 5.2.2** — DAV representation + recurrence-rule engine |
@@ -40,7 +40,7 @@ Interactive API docs: **`/scalar/v1`** (Scalar UI) over the OpenAPI document at 
 
 ## Run locally
 
-**Prerequisites:** the .NET 10 SDK, and Docker (for a local Postgres, and for the integration tests, which
+**Prerequisites:** the .NET 11 SDK, and Docker (for a local Postgres, and for the integration tests, which
 spin up Postgres via Testcontainers).
 
 ```bash
