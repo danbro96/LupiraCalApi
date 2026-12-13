@@ -21,12 +21,6 @@ public static class SyncEndpoints
             .Produces<SyncPage<ItemSyncChange>>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest);
 
-        group.MapGet("/changes", (string? since, int? limit, SyncHandler h, CancellationToken ct) => h.ItemsAsync(since, limit, ct))
-            .WithName("GetChanges")
-            .WithSummary("Alias of GET /sync/items for existing clients.")
-            .Produces<SyncPage<ItemSyncChange>>(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status400BadRequest);
-
         group.MapGet("/calendars", (SyncHandler h, CancellationToken ct) => h.CalendarsAsync(ct))
             .WithName("GetSyncCalendars")
             .WithSummary("Snapshot of the caller's calendars: always reset with every calendar in changed and no cursor; replace the local set on each call.")

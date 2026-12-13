@@ -16,7 +16,7 @@ using Xunit;
 namespace LupiraCalApi.IntegrationTests;
 
 /// <summary>The offline-client sync surface end to end: the delta loop (create → edit → unfile → delete),
-/// full-sync paging, the /sync/changes alias, the calendars snapshot, section-guard exposure, Idempotency-Key
+/// full-sync paging, the calendars snapshot, section-guard exposure, Idempotency-Key
 /// replays, occurredAt LWW over REST, and the totalized PUT (recurrence clear + all-day switch).</summary>
 public class SyncEndpointsTests(CalApiTestFactory factory) : IntegrationTest(factory)
 {
@@ -178,22 +178,6 @@ public class SyncEndpointsTests(CalApiTestFactory factory) : IntegrationTest(fac
         var delta = await ChangesAsync(api, full.Cursor);
         Assert.Equal([item.Id], delta.Deleted);
         Assert.Empty(delta.Changed);
-    }
-
-    [Fact]
-    public async Task Changes_alias_answers_exactly_like_items()
-    {
-        var api = Factory.ApiClient("a@x");
-        var cal = await CreateCalendarAsync(api);
-        await CreateItemAsync(api, cal, "One");
-        await CreateItemAsync(api, cal, "Two");
-
-        var items = await api.GetStringAsync(ItemsUrl("/sync/items", null, 1));
-        var alias = await api.GetStringAsync(ItemsUrl("/sync/changes", null, 1));
-        Assert.Equal(items, alias);
-
-        var cursor = JsonDocument.Parse(items).RootElement.GetProperty("cursor").GetString();
-        Assert.Equal(await api.GetStringAsync(ItemsUrl("/sync/items", cursor, null)), await api.GetStringAsync(ItemsUrl("/sync/changes", cursor, null)));
     }
 
     [Fact]
