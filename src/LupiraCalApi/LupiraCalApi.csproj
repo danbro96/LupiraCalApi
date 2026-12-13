@@ -50,7 +50,7 @@
     <PackageReference Include="Lupira.Hosting.Health" Version="0.2.0" />
     <PackageReference Include="Lupira.Hosting.LanEdge" Version="2.0.0" />
     <PackageReference Include="Lupira.Hosting.Observability" Version="0.2.0" />
-    <PackageReference Include="Lupira.Hosting.OpenApi" Version="0.2.0" />
+    <PackageReference Include="Lupira.Hosting.OpenApi" Version="0.3.0" />
     <PackageReference Include="Lupira.Hosting.Problems" Version="0.4.0" />
     <PackageReference Include="Lupira.Identity.Marten.AspNetCore" Version="0.2.0" />
     <PackageReference Include="Lupira.Mcp" Version="0.3.0" />

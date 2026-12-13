@@ -25,7 +25,6 @@ using LupiraCalApi.Mcp;
 using Marten;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -145,13 +144,6 @@ builder.Services.AddOpenApi("v1", options =>
             "Authenticate with a Bearer token issued by the OIDC provider (Authentik).";
         o.DropNullEnumMembers = true;
         o.DateTimeOffsetAsString = true;
-    });
-    // The UTC converter hides the element type of instant lists, which DateTimeOffsetAsString only restores for scalars.
-    options.AddSchemaTransformer((schema, context, _) =>
-    {
-        if (context.JsonTypeInfo.Type == typeof(DateTimeOffset[]))
-            schema.Items = new OpenApiSchema { Type = JsonSchemaType.String, Format = "date-time" };
-        return Task.CompletedTask;
     });
 });
 
